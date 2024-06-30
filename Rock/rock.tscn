@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://bj2gl5yeqm53q"]
+
+[ext_resource type="Texture2D" uid="uid://b3qf7ya6qty8j" path="res://assets/rock.png" id="1_3n3eh"]
+[ext_resource type="Script" path="res://Rock/rock.gd" id="1_44y8q"]
+[ext_resource type="PackedScene" uid="uid://doys8cw1lc01u" path="res://Rock/explosion.tscn" id="3_cyvl0"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1qxyd"]
+bounce = 1.0
+
+[node name="Rock" type="RigidBody2D" groups=["rocks"]]
+physics_material_override = SubResource("PhysicsMaterial_1qxyd")
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_44y8q")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3n3eh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Explosion" parent="." instance=ExtResource("3_cyvl0")]
+visible = false

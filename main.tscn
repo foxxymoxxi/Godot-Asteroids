@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://b7tx7qlqvnf7"]
+
+[ext_resource type="Texture2D" uid="uid://dgsm0qqbfju4x" path="res://assets/space_background.png" id="1_3mq80"]
+[ext_resource type="Script" path="res://main.gd" id="1_8rxc0"]
+[ext_resource type="PackedScene" uid="uid://bj2gl5yeqm53q" path="res://Rock/rock.tscn" id="2_in6om"]
+[ext_resource type="PackedScene" uid="uid://c65kfe20bp0x2" path="res://Player/player.tscn" id="2_tboid"]
+[ext_resource type="PackedScene" uid="uid://bgk123x8yapuf" path="res://HUD/hud.tscn" id="5_f4x4s"]
+
+[sub_resource type="Curve2D" id="Curve2D_h5vxl"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1152, 0, 0, 0, 0, 0, 1152, 648, 0, 0, 0, 0, 0, 648, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node"]
+script = ExtResource("1_8rxc0")
+rock_scene = ExtResource("2_in6om")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_3mq80")
+stretch_mode = 1
+
+[node name="Background" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_3mq80")
+
+[node name="Player" parent="." instance=ExtResource("2_tboid")]
+
+[node name="RockPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_h5vxl")
+
+[node name="RockSpawn" type="PathFollow2D" parent="RockPath"]
+
+[node name="HUD" parent="." instance=ExtResource("5_f4x4s")]
+
+[connection signal="start_game" from="HUD" to="." method="new_game"]
