@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://cd42ck8cco6lo"]
+
+[sub_resource type="Curve2D" id="Curve2D_n3y7x"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -107.998, 39.9259, 57, -126, -57, 126, 192, 112, -135, 35, 135, -35, 256, 480, -21, -76, 21, 76, 528, 528, -112, -77, 112, 77, 840, 496, 41, 116, -41, -116, 1016, 312, 150, -10, -150, 10, 904, 200, 196, -21, -196, 21, 552, -128)
+}
+point_count = 8
+
+[node name="EnemyPaths" type="Node"]
+
+[node name="Path2D" type="Path2D" parent="."]
+visible = false
+curve = SubResource("Curve2D_n3y7x")
+
+[node name="Path2D2" type="Path2D" parent="."]
+visible = false
+position = Vector2(1088, 552)
+rotation = 3.14159
+curve = SubResource("Curve2D_n3y7x")
+
+[node name="Path2D3" type="Path2D" parent="."]
+position = Vector2(1057.01, 33.5009)
+rotation = 1.5708
+scale = Vector2(0.592604, 1.00185)
+curve = SubResource("Curve2D_n3y7x")
+
+[node name="Path2D4" type="Path2D" parent="."]
+visible = false
+position = Vector2(96.0001, 608)
+rotation = 4.71239
+scale = Vector2(0.592604, 1.00185)
+curve = SubResource("Curve2D_n3y7x")

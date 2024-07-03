@@ -1,13 +1,25 @@
-[gd_scene load_steps=5 format=3 uid="uid://c65kfe20bp0x2"]
+[gd_scene load_steps=10 format=3 uid="uid://c65kfe20bp0x2"]
 
 [ext_resource type="Texture2D" uid="uid://b3e7kg1652362" path="res://assets/player_ship.png" id="1_nwukn"]
 [ext_resource type="Script" path="res://Player/player.gd" id="1_wtsjw"]
 [ext_resource type="PackedScene" uid="uid://xl5rm0s28207" path="res://Bullet/bullet.tscn" id="2_puao4"]
+[ext_resource type="PackedScene" uid="uid://doys8cw1lc01u" path="res://explosion.tscn" id="4_k7rnh"]
+[ext_resource type="AudioStream" uid="uid://dw1frc06q3780" path="res://assets/sounds/laser.ogg" id="5_5coxh"]
+[ext_resource type="AudioStream" uid="uid://dcjyoryywnq07" path="res://assets/sounds/engine.ogg" id="6_qoqbk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ifn74"]
 size = Vector2(64, 66)
 
+[sub_resource type="Curve" id="Curve_t7mgc"]
+_data = [Vector2(0, 0.978022), 0.0, 0.0, 0, 0, Vector2(0.97235, 0.032967), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wrnr3"]
+colors = PackedColorArray(0.869037, 0.40835, 0.144758, 1, 0.442855, 0.0923487, 0.0706588, 1)
+
 [node name="Player" type="RigidBody2D"]
+max_contacts_reported = 1
+contact_monitor = true
 linear_damp = 1.0
 angular_damp = 5.0
 script = ExtResource("1_wtsjw")
@@ -28,4 +40,38 @@ position = Vector2(50, 0)
 one_shot = true
 autostart = true
 
+[node name="Explosion" parent="." instance=ExtResource("4_k7rnh")]
+visible = false
+
+[node name="InvulnerabilityTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="LaserSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_5coxh")
+volume_db = -10.0
+
+[node name="EngineSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_qoqbk")
+
+[node name="Exhaust" type="CPUParticles2D" parent="."]
+show_behind_parent = true
+position = Vector2(-28, 0)
+rotation = 3.14159
+amount = 25
+lifetime = 0.1
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(1, 5)
+direction = Vector2(0, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 400.0
+initial_velocity_max = 400.0
+scale_amount_max = 8.0
+scale_amount_curve = SubResource("Curve_t7mgc")
+color_ramp = SubResource("Gradient_wrnr3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="GunCooldown" to="." method="_on_gun_cooldown_timeout"]
+[connection signal="timeout" from="InvulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]

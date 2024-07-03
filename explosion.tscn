@@ -1,6 +1,21 @@
 [gd_scene load_steps=5 format=3 uid="uid://doys8cw1lc01u"]
 
-[ext_resource type="Texture2D" uid="uid://cqg41a6xydvaw" path="res://assets/explosion.png" id="1_fxbwh"]
+[ext_resource type="Texture2D" uid="uid://cqg41a6xydvaw" path="res://assets/explosion.png" id="1_ic1it"]
+
+[sub_resource type="Animation" id="Animation_w5kfi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [63]
+}
 
 [sub_resource type="Animation" id="Animation_msgbc"]
 resource_name = "explosion"
@@ -19,21 +34,6 @@ tracks/0/keys = {
 "values": [0, 63]
 }
 
-[sub_resource type="Animation" id="Animation_w5kfi"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [63]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vgopu"]
 _data = {
 "RESET": SubResource("Animation_w5kfi"),
@@ -41,7 +41,7 @@ _data = {
 }
 
 [node name="Explosion" type="Sprite2D"]
-texture = ExtResource("1_fxbwh")
+texture = ExtResource("1_ic1it")
 hframes = 8
 vframes = 8
 frame = 63

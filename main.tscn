@@ -1,10 +1,14 @@
-[gd_scene load_steps=7 format=3 uid="uid://b7tx7qlqvnf7"]
+[gd_scene load_steps=11 format=3 uid="uid://b7tx7qlqvnf7"]
 
 [ext_resource type="Texture2D" uid="uid://dgsm0qqbfju4x" path="res://assets/space_background.png" id="1_3mq80"]
 [ext_resource type="Script" path="res://main.gd" id="1_8rxc0"]
 [ext_resource type="PackedScene" uid="uid://bj2gl5yeqm53q" path="res://Rock/rock.tscn" id="2_in6om"]
 [ext_resource type="PackedScene" uid="uid://c65kfe20bp0x2" path="res://Player/player.tscn" id="2_tboid"]
+[ext_resource type="PackedScene" uid="uid://dridmcyd7os8i" path="res://enemy/enemy.tscn" id="3_o1ju3"]
 [ext_resource type="PackedScene" uid="uid://bgk123x8yapuf" path="res://HUD/hud.tscn" id="5_f4x4s"]
+[ext_resource type="AudioStream" uid="uid://bvmw25tknc5ay" path="res://assets/sounds/explosion.wav" id="7_puqkr"]
+[ext_resource type="AudioStream" uid="uid://bv2f1t1gnoero" path="res://assets/sounds/levelup.ogg" id="8_h7bk5"]
+[ext_resource type="AudioStream" uid="uid://5r8p3ja5sej" path="res://assets/sounds/Funky-Gameplay_Looping.ogg" id="9_16eg0"]
 
 [sub_resource type="Curve2D" id="Curve2D_h5vxl"]
 _data = {
@@ -13,8 +17,10 @@ _data = {
 point_count = 5
 
 [node name="Main" type="Node"]
+process_mode = 3
 script = ExtResource("1_8rxc0")
 rock_scene = ExtResource("2_in6om")
+enemy_scene = ExtResource("3_o1ju3")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 offset_right = 1920.0
@@ -35,4 +41,21 @@ curve = SubResource("Curve2D_h5vxl")
 
 [node name="HUD" parent="." instance=ExtResource("5_f4x4s")]
 
+[node name="EnemyTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ExplosionSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_puqkr")
+
+[node name="LevelUpSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_h7bk5")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_16eg0")
+
+[connection signal="body_entered" from="Player" to="." method="_on_player_body_entered"]
+[connection signal="dead" from="Player" to="." method="game_over"]
+[connection signal="lives_changed" from="Player" to="HUD" method="update_lives"]
+[connection signal="shield_changed" from="Player" to="HUD" method="update_shield"]
 [connection signal="start_game" from="HUD" to="." method="new_game"]
+[connection signal="timeout" from="EnemyTimer" to="." method="_on_enemy_timer_timeout"]
